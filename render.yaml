@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: oi-server
+    runtime: node
+    plan: standard
+    buildCommand: pnpm install
+    startCommand: pnpm nx run server:serve
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0

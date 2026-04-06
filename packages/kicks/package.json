@@ -1,0 +1,28 @@
+{
+  "name": "@msaspence/kicks",
+  "version": "0.0.1",
+  "nx": {
+    "name": "kicks",
+    "projectType": "library",
+    "sourceRoot": "packages/kicks/src",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true,
+      "serve": {
+        "options": {
+          "port": 5101
+        }
+      }
+    }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "module": "./src/index.ts",
+  "type": "module",
+  "main": "./src/index.ts"
+}

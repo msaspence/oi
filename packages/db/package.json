@@ -1,0 +1,49 @@
+{
+  "name": "@msaspence/db",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./kysely.config.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "nx": {
+    "sourceRoot": "packages/db/src",
+    "projectType": "library",
+    "name": "db",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true,
+      "clean:test": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "NODE_ENV=test node --experimental-strip-types ./bin/clean-test-db.ts"
+        }
+      },
+      "seed": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "node --experimental-strip-types ./bin/seed.ts"
+        }
+      },
+      "migrate": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "node --experimental-strip-types ./bin/migrate.ts"
+        }
+      }
+    }
+  }
+}

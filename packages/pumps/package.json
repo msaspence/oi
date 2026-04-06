@@ -1,0 +1,34 @@
+{
+  "name": "@msaspence/pumps",
+  "version": "0.0.1",
+  "nx": {
+    "name": "pumps",
+    "projectType": "library",
+    "sourceRoot": "packages/pumps/src",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true,
+      "serve": {
+        "options": {
+          "port": 5100
+        }
+      }
+    }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./fonts.css": "./fonts/fonts.css",
+    "./styles.css": "./src/index.css",
+    "./fonts/*": "./fonts/*",
+    "./plugins": "./src/plugins/index.ts",
+    "./storybook": "./src/storybook/index.ts",
+    "./storybook/*": "./.storybook/*"
+  },
+  "types": "./src/index.ts",
+  "module": "./src/index.ts",
+  "type": "module",
+  "main": "./src/index.ts"
+}

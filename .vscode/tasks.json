@@ -1,0 +1,255 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "nx geo-processing topology",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"nx",
+				"run",
+				"geo-processing:topology"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology verbose",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"nx",
+				"run",
+				"geo-processing:topology",
+				"--output-style=stream",
+				"--verbose"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology tee",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose | tee /tmp/nx-topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology tee workspace",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose | tee packages/geo-processing/topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "run topology tsx",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"tsx",
+				"packages/geo-processing/src/topology.ts"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology full log",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose 2>&1 | tee packages/geo-processing/topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology verify",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"nx",
+				"run",
+				"geo-processing:topology",
+				"--output-style=stream",
+				"--verbose"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology verify log",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose 2>&1 | tee packages/geo-processing/topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "psql list ways_noded indexes",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"docker exec main-postgis-1 psql -U postgres -d takemerunning -c \"SELECT schemaname, tablename, indexname FROM pg_indexes WHERE indexname LIKE 'ways_noded%';\""
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "psql list ways_noded indexes",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"docker exec main-postgis-1 psql -U postgres -d takemerunning -c \"SELECT schemaname, tablename, indexname FROM pg_indexes WHERE indexname LIKE ''ways_noded%'';\""
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "psql list indexes direct",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"exec",
+				"main-postgis-1",
+				"psql",
+				"-U",
+				"postgres",
+				"-d",
+				"takemerunning",
+				"-c",
+				"SELECT schemaname, tablename, indexname FROM pg_indexes WHERE indexname LIKE 'ways_noded%';"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology verify log",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose 2>&1 | tee packages/geo-processing/topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology verify",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"nx",
+				"run",
+				"geo-processing:topology",
+				"--output-style=stream",
+				"--verbose"
+			],
+			"group": "test"
+		},
+		{
+			"label": "nx geo-processing topology final log",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pnpm nx run geo-processing:topology --output-style=stream --verbose 2>&1 | tee packages/geo-processing/topology.log"
+			],
+			"group": "test"
+		},
+		{
+			"label": "count topology log lines",
+			"type": "shell",
+			"command": "wc",
+			"args": [
+				"-l",
+				"packages/geo-processing/topology.log"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "line numbers topology",
+			"type": "shell",
+			"command": "nl",
+			"args": [
+				"-ba",
+				"packages/geo-processing/src/topology.ts"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "topology head numbered",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"nl -ba packages/geo-processing/src/topology.ts | sed -n '1,80p'"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "rg topology helper lines",
+			"type": "shell",
+			"command": "rg",
+			"args": [
+				"-n",
+				"resetExisting",
+				"packages/geo-processing/src/topology.ts"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "grep helper lines",
+			"type": "shell",
+			"command": "grep",
+			"args": [
+				"-n",
+				"resetExisting",
+				"packages/geo-processing/src/topology.ts"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "node show topology section",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs');const lines=fs.readFileSync('packages/geo-processing/src/topology.ts','utf8').split('\\n');lines.forEach((line,i)=>{if(i+1>=1 && i+1<=80) console.log(`${i+1}\\t${line}`);});"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "python show lines",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"python3 <<'PY'\nfrom itertools import islice\nwith open('packages/geo-processing/src/topology.ts') as f:\n    for i, line in enumerate(f, 1):\n        if i <= 80:\n            print(f\"{i}\\t{line.rstrip()}\" )\nPY"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "python show lines",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"-c",
+				"from pathlib import Path\nlines = Path('packages/geo-processing/src/topology.ts').read_text().splitlines()\nfor i, line in enumerate(lines, 1):\n    if i <= 80:\n        print(f\"{i}\\t{line}\")"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

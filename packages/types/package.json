@@ -1,0 +1,23 @@
+{
+  "name": "@msaspence/types",
+  "version": "0.0.1",
+  "nx": {
+    "name": "types",
+    "projectType": "library",
+    "sourceRoot": "packages/types/src",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true
+    }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "module": "./src/index.ts",
+  "type": "module",
+  "main": "./src/index.ts"
+}

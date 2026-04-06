@@ -1,0 +1,77 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "dictionaries": [
+    "softwareTerms",
+    "npm"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/.git/**",
+    "**/.vscode/**",
+    "**/coverage/**",
+    "./pnpm-lock.yaml",
+    "**/*.tsbuildinfo",
+    "./packages/styled-system/**/*",
+    "./packages/db/src/types.d.ts",
+    "./db.sql",
+    "./patches/**"
+  ],
+  "words": [
+    "AISDK",
+    "braintrust",
+    "checktypes",
+    "chipseal",
+    "combotags",
+    "ferrata",
+    "landuse",
+    "latlng",
+    "mapbox",
+    "msaspence",
+    "orpc",
+    "pebblestone",
+    "saltmarsh",
+    "Trailhead",
+    "Wandera",
+    "woodchips"
+  ],
+  "overrides": [
+    {
+      "filename": "**/Dockerfile",
+      "dictionaries": [
+        "docker"
+      ]
+    },
+    {
+      "filename": "**/*.{ts,tsx,js,jsx}",
+      "dictionaries": [
+        "typescript",
+        "node",
+        "html",
+        "css"
+      ]
+    },
+    {
+      "filename": "**/*.css",
+      "dictionaries": [
+        "css"
+      ]
+    },
+    {
+      "filename": "**/*.sh",
+      "dictionaries": [
+        "bash"
+      ]
+    },
+    {
+      "filename": "**/*.{html,htm}",
+      "dictionaries": [
+        "html",
+        "css",
+        "typescript"
+      ]
+    }
+  ]
+}

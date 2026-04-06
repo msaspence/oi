@@ -1,0 +1,22 @@
+{
+  "name": "@msaspence/server-context",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {},
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "nx": {
+    "sourceRoot": "packages/server-context/src",
+    "projectType": "library",
+    "name": "server-context",
+    "targets": {
+      "lint:fix": true,
+      "test": true,
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true
+    }
+  }
+}

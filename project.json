@@ -1,0 +1,19 @@
+{
+  "name": "root",
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "console": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "commands": ["node --experimental-strip-types -i -e \"process.env.NODE_COMPILE_CACHE='/tmp/node-cache'; process.env.NODE_REPL_HISTORY='/tmp/node-repl-history'; import('./console.ts')\""],
+        "forwardAllArgs": false,
+        "description": "Interactive console with database and config loaded"
+      },
+      "inputs": [
+        "{workspaceRoot}/console.ts",
+        "{workspaceRoot}/tsconfig.json"
+      ]
+    }
+  }
+}

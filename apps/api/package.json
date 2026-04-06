@@ -1,0 +1,31 @@
+{
+  "name": "@msaspence/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/app.ts",
+      "types": "./src/app.ts"
+    },
+    "./client": {
+      "import": "./src/client.ts",
+      "types": "./src/client.ts"
+    },
+    "./router": {
+      "import": "./src/router.ts",
+      "types": "./src/router.ts"
+    }
+  },
+  "nx": {
+    "name": "api",
+    "projectType": "library",
+    "sourceRoot": "apps/api/src",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true
+    }
+  }
+}

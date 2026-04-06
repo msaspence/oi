@@ -1,0 +1,35 @@
+{
+  "name": "@msaspence/server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "name": "server",
+    "projectType": "application",
+    "sourceRoot": "apps/server/src",
+    "targets": {
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true,
+      "lint:fix": true,
+      "serve": {
+        "command": "node ./dev-server.mjs",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "serve:debug": {
+        "command": "SERVER_INSPECT_PORT=9229 node ./dev-server.mjs",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "seed": {
+        "command": "pnpm nx:agent run db:seed",
+        "options": {
+          "cwd": "{workspaceRoot}"
+        }
+      }
+    }
+  }
+}

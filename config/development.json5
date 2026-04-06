@@ -1,0 +1,18 @@
+{
+  '@msaspence/server': { host: 'localhost', https: true },
+  '@msaspence/server-context': {
+    cors: {
+      origin: '^https\\:\\/\\/(localhost|(.+\\.)?lvh\\.me|(.+\\.)?example\\.com)(\\:\\d+)?$',
+    },
+    respondWithErrorDetails: true,
+  },
+  database: {
+    database: 'oi_surveys',
+    databases: { default: { database: 'oi_surveys' } },
+    ssl: false,
+  },
+  public: {
+    betterStack: { frontend: { environment: 'development' } },
+    posthog: { trackingEnabled: true },
+  },
+}

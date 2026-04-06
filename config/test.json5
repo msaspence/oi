@@ -1,0 +1,14 @@
+{
+  '@msaspence/server-context': { respondWithErrorDetails: true },
+  database: {
+    database: 'oi_surveys_test',
+    databases: { default: { database: 'oi_surveys_test' } },
+    ssl: false,
+  },
+  public: {
+    immediateAnimations: true,
+    '@msaspence/server': { host: 'localhost', https: true },
+    betterStack: { frontend: { environment: 'test' } },
+    posthog: { trackingEnabled: false },
+  },
+}

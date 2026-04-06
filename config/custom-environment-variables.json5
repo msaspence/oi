@@ -1,0 +1,19 @@
+{
+  database: {
+    database: 'DATABASE_DB_NAME',
+    user: 'DATABASE_USER',
+    password: 'DATABASE_PASSWORD',
+    host: 'DATABASE_HOST',
+    port: 'DATABASE_PORT',
+  },
+  '@msaspence/server': { port: 'PORT' },
+  public: {
+    betterStack: {
+      frontend: { token: 'BETTER_STACK_FRONTEND_TOKEN' },
+    },
+  },
+  otel: {
+    endpoint: 'OTEL_EXPORTER_OTLP_ENDPOINT',
+    token: 'OTEL_EXPORTER_OTLP_TOKEN',
+  },
+}

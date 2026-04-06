@@ -1,0 +1,28 @@
+{
+  "name": "@msaspence/webapp",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "name": "webapp",
+    "projectType": "application",
+    "sourceRoot": "apps/webapp/src",
+    "targets": {
+      "build": {
+        "command": "vite build",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "lint:fix": true,
+      "checktypes": true,
+      "prettier-check": true,
+      "serve:built": {
+        "command": "vite preview --outDir dist",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

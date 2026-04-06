@@ -1,0 +1,13 @@
+{
+  '@msaspence/server': { host: '0.0.0.0', https: false },
+  otel: {
+    environment: 'production',
+    serviceName: 'node-server',
+    resourceAttributes: 'deployment.environment.name=production',
+  },
+  public: {
+    betterStack: { frontend: { environment: 'production' } },
+    '@msaspence/server': { host: 'api.example.com', port: 443 },
+    debugMode: false,
+  },
+}

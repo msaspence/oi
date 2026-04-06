@@ -1,0 +1,76 @@
+.d_inline {
+  display: inline;
+}
+.d_block {
+  display: block;
+}
+.d_contents {
+  display: contents;
+}
+.d_flex {
+  display: flex;
+}
+.d_grid {
+  display: grid;
+}
+.d_inline-block {
+  display: inline-block;
+}
+.d_inline-flex {
+  display: inline-flex;
+}
+.d_inline-grid {
+  display: inline-grid;
+}
+.d_inline-table {
+  display: inline-table;
+}
+.d_list-item {
+  display: list-item;
+}
+.d_run-in {
+  display: run-in;
+}
+.d_table {
+  display: table;
+}
+.d_table-caption {
+  display: table-caption;
+}
+.d_table-column-group {
+  display: table-column-group;
+}
+.d_table-header-group {
+  display: table-header-group;
+}
+.d_table-footer-group {
+  display: table-footer-group;
+}
+.d_table-row-group {
+  display: table-row-group;
+}
+.d_table-cell {
+  display: table-cell;
+}
+.d_table-column {
+  display: table-column;
+}
+.d_table-row {
+  display: table-row;
+}
+.d_none {
+  display: none;
+}
+.d_initial {
+  display: initial;
+}
+.d_inherit {
+  display: inherit;
+}
+
+.op_0 {
+  opacity: 0;
+}
+.op_1 {
+  opacity: 1;
+}

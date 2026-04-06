@@ -1,0 +1,24 @@
+{
+  "name": "@tmr/config",
+  "version": "0.0.1",
+  "nx": {
+    "name": "config",
+    "projectType": "library",
+    "sourceRoot": "packages/config/src",
+    "targets": {
+      "lint:fix": true,
+      "checktypes": true,
+      "spellcheck": true,
+      "prettier-check": true
+    }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "browser": "./src/client.ts",
+      "default": "./src/server.ts"
+    },
+    "./node-config": "./src/nodeConfig.js"
+  },
+  "type": "module"
+}

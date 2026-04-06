@@ -1,0 +1,48 @@
+{
+  database: {
+    database: 'oi_surveys',
+    host: 'localhost',
+    user: 'msaspence',
+    password: '',
+    port: 5432,
+    ssl: { rejectUnauthorized: false },
+    connectionTimeoutMs: 5000,
+    idleTimeoutMs: 30000,
+    queryTimeoutMs: 60000,
+    databases: { default: { database: 'oi_surveys' } },
+  },
+  '@msaspence/server': {
+    connectionTimeoutMs: 30000,
+    port: 6001,
+    requestTimeoutMs: 30000,
+  },
+  '@msaspence/pumps': { port: 6002 },
+  '@msaspence/webapp': { port: 7001, host: 'localhost' },
+  '@msaspence/server-context': {
+    cookie: { secret: 'YcZxEA6/eE3FJCFcgnY5aEaTBdopWSTPCrQAdjV59wI=' },
+    jwt: {
+      cookieName: 'webapp-session',
+      secret: '3v0mycb4aQxU3yV615iGozZIh1C6yLGApZIFkJCwcdY=',
+    },
+    cors: { origin: '\.example\.com$' },
+    respondWithErrorDetails: false,
+  },
+  public: {
+    immediateAnimations: false,
+    debugMode: true,
+    posthog: { trackingEnabled: false, enabled: false },
+    betterStack: {
+      frontend: {
+        autoPageview: true,
+        debug: false,
+        environment: 'development',
+      },
+    },
+    '@msaspence/server': {
+      port: 6001,
+      listen: '0.0.0.0',
+      host: 'localhost',
+      https: true,
+    },
+  },
+}

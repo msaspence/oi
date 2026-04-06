@@ -1,0 +1,13 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "objectWrap": "collapse",
+  "overrides": [
+    {
+      "files": "*.yaml",
+      "options": {
+        "singleQuote": false
+      }
+    }
+  ]
+}

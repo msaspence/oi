@@ -5,11 +5,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Toaster,
   Typography,
 } from '@msaspence/pumps'
 import { css } from '@msaspence/styled-system/css'
 
-export function MessagesShell({
+export function SurveyShell({
   children,
   description,
   title,
@@ -22,16 +23,18 @@ export function MessagesShell({
     <main
       className={css({
         minHeight: '100vh',
-        background: 'bg',
+        background:
+          'linear-gradient(180deg, {colors.stone.100} 0%, {colors.orange.50} 42%, {colors.bg} 100%)',
         color: 'foreground',
         paddingX: 4,
         paddingY: 8,
       })}
     >
+      <Toaster />
       <section
         className={css({
           marginX: 'auto',
-          maxWidth: '3xl',
+          maxWidth: '4xl',
           width: 'full',
         })}
       >
@@ -58,7 +61,7 @@ export function MessagesShell({
               neutralMargin
               variant="body"
             >
-              Interview Starter
+              Survey Studio
             </Typography>
             <CardTitle>
               <Typography as="h1" neutralMargin variant="pageHeading">

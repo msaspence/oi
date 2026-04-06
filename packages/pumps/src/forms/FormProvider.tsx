@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect } from 'react'
 import type { FormSubmitHandler } from 'react-hook-form'
 import {
   type DefaultValues,
-  Form,
   FormProvider as HookFormProvider,
   useForm,
   useFormContext as useHookFormContext,
@@ -12,6 +11,8 @@ import {
 } from 'react-hook-form'
 import { merge } from 'ts-deepmerge'
 import type { z } from 'zod'
+
+import { Form } from './Form.tsx'
 
 export function createFormContext<T extends z.ZodTypeAny>({
   schema,
@@ -39,11 +40,11 @@ export function createFormContext<T extends z.ZodTypeAny>({
         ? merge(schemaDefaults, defaultValues || {})
         : defaultValues
       const form = useForm<z.infer<T>, any, z.output<T>>({
+        ...rest,
+        ...props,
         resolver: schema && zodResolver(schema),
         mode: 'onChange',
         defaultValues: mergedDefaults as DefaultValues<z.infer<T>>,
-        ...rest,
-        ...props,
       })
       useEffect(() => {
         if (!onChange) return
@@ -53,15 +54,25 @@ export function createFormContext<T extends z.ZodTypeAny>({
         return () => subscription.unsubscribe()
       }, [form, onChange])
       return (
-        <HookFormProvider {...form}>
-          <Form
-            className={className}
-            control={form.control}
-            onSubmit={onSubmit}
-          >
-            {children}
-          </Form>
-        </HookFormProvider>
+        <FormContext.Provider value>
+          <HookFormProvider {...form}>
+            <Form
+              className={className}
+              onSubmit={form.handleSubmit((data, event) =>
+                onSubmit?.({
+                  data,
+                  event,
+                  formData: event?.currentTarget
+                    ? new FormData(event.currentTarget)
+                    : new FormData(),
+                  formDataJson: JSON.stringify(data),
+                }),
+              )}
+            >
+              {children}
+            </Form>
+          </HookFormProvider>
+        </FormContext.Provider>
       )
     },
 

@@ -39,6 +39,7 @@ export interface Questions {
   createdAt: Generated<Timestamp>;
   id: Generated<string>;
   options: Json | null;
+  ordinal: Generated<number>;
   surveyId: string;
   title: string;
   type: QuestionType;
@@ -57,6 +58,7 @@ export interface Surveys {
   createdAt: Generated<Timestamp>;
   id: Generated<string>;
   name: string;
+  publishedAt: Timestamp | null;
   updatedAt: Generated<Timestamp>;
 }
 

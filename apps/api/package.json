@@ -15,6 +15,10 @@
     "./router": {
       "import": "./src/router.ts",
       "types": "./src/router.ts"
+    },
+    "./surveys/schema": {
+      "import": "./src/surveys/schema.ts",
+      "types": "./src/surveys/schema.ts"
     }
   },
   "nx": {

@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { useSuspenseQuery } from '@tanstack/react-query'
+import { useQueries, useSuspenseQuery } from '@tanstack/react-query'
 
 import { client } from '@msaspence/api/client'
 import {
@@ -13,6 +13,9 @@ import {
   TableListRow,
   Typography,
 } from '@msaspence/pumps'
+import { css } from '@msaspence/styled-system/css'
+
+const defaultResponseEmail = 'msaspence@gmail.com'
 
 function formatPublishedAt(value: Date | null) {
   if (!value) return 'Draft'
@@ -22,6 +25,16 @@ function formatPublishedAt(value: Date | null) {
 
 export function SurveysList() {
   const { data } = useSuspenseQuery(client.surveys.list.queryOptions())
+  const responseLinks = useQueries({
+    queries: data.map((survey) =>
+      client.surveyResponses.link.queryOptions({
+        input: {
+          email: defaultResponseEmail,
+          surveyId: survey.id,
+        },
+      }),
+    ),
+  })
 
   return (
     <>
@@ -67,9 +80,26 @@ export function SurveysList() {
                       {formatPublishedAt(survey.publishedAt)}
                     </Typography>
                   </div>
-                  <Button size="sm" to={`/surveys/${survey.id}`} variant="outline">
-                    Open
-                  </Button>
+                  <div
+                    className={css({
+                      display: 'flex',
+                      gap: 2,
+                      flexWrap: 'wrap',
+                    })}
+                  >
+                    <Button size="sm" to={`/surveys/${survey.id}`} variant="outline">
+                      Open
+                    </Button>
+                    {survey.publishedAt ? (
+                      <Button
+                        size="sm"
+                        to={responseLinks[data.findIndex((entry) => entry.id === survey.id)]?.data?.path}
+                        variant="outline"
+                      >
+                        Preview
+                      </Button>
+                    ) : null}
+                  </div>
                 </TableListRow>
               ))}
             </TableListBody>

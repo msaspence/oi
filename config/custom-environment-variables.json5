@@ -6,6 +6,9 @@
     host: 'DATABASE_HOST',
     port: 'DATABASE_PORT',
   },
+  '@msaspence/api': {
+    surveyResponseSecret: 'SURVEY_RESPONSE_SECRET',
+  },
   '@msaspence/server': { port: 'PORT' },
   public: {
     betterStack: {

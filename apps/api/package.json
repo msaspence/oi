@@ -19,6 +19,10 @@
     "./surveys/schema": {
       "import": "./src/surveys/schema.ts",
       "types": "./src/surveys/schema.ts"
+    },
+    "./surveys/responseToken": {
+      "import": "./src/surveys/responseToken.ts",
+      "types": "./src/surveys/responseToken.ts"
     }
   },
   "nx": {

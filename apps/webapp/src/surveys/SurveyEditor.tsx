@@ -1,7 +1,11 @@
 import { GripVerticalIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useFieldArray } from 'react-hook-form'
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { useNavigate, useParams } from 'react-router'
 
 import { client } from '@msaspence/api/client'
@@ -41,6 +45,7 @@ type SurveyQuestionFormValue = SurveyFormValues['questions'][number]
 const fieldWidthStyle = {
   maxWidth: '300px',
 }
+const defaultResponseEmail = 'msaspence@gmail.com'
 
 export function SurveyEditor() {
   const { id } = useParams()
@@ -49,13 +54,23 @@ export function SurveyEditor() {
   const queryClient = useQueryClient()
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null)
 
-  const surveyQuery = !isNewSurvey
-    ? client.surveys.get.queryOptions({ input: { id: id ?? '' } })
-    : null
-
-  const surveyResult = !isNewSurvey ? useSuspenseQuery(surveyQuery!) : null
-  const survey = surveyResult?.data ?? null
+  const surveyResult = useQuery({
+    ...client.surveys.get.queryOptions({
+      input: { id: id ?? '00000000-0000-0000-0000-000000000000' },
+    }),
+    enabled: !isNewSurvey && Boolean(id),
+  })
+  const survey = isNewSurvey ? null : (surveyResult.data ?? null)
   const isPublished = Boolean(survey?.publishedAt)
+  const responseLinkResult = useQuery({
+    ...client.surveyResponses.link.queryOptions({
+      input: {
+        email: defaultResponseEmail,
+        surveyId: survey?.id ?? '00000000-0000-0000-0000-000000000000',
+      },
+    }),
+    enabled: Boolean(survey?.id),
+  })
 
   return (
     <SurveyShell
@@ -73,6 +88,7 @@ export function SurveyEditor() {
         onDragStateChange={setDraggingIndex}
         onNavigate={navigate}
         queryClient={queryClient}
+        responsePath={responseLinkResult.data?.path}
         surveyId={survey?.id}
         surveyName={survey?.name}
         surveyPublishedAt={survey?.publishedAt ?? null}
@@ -89,6 +105,7 @@ function SurveyEditorInner({
   onDragStateChange,
   onNavigate,
   queryClient,
+  responsePath,
   surveyId,
   surveyName,
   surveyPublishedAt,
@@ -100,6 +117,7 @@ function SurveyEditorInner({
   onDragStateChange: (value: number | null) => void
   onNavigate: ReturnType<typeof useNavigate>
   queryClient: ReturnType<typeof useQueryClient>
+  responsePath?: string
   surveyId?: string
   surveyName?: string
   surveyPublishedAt: Date | null
@@ -197,6 +215,8 @@ function SurveyEditorInner({
           .filter(Boolean)
           .map((error) => error?.message)
           .join('\n')}
+        responsePath={responsePath}
+        surveyId={surveyId}
         showPublishButton={!isNewSurvey && !surveyPublishedAt}
         surveyName={surveyName}
       />
@@ -211,6 +231,8 @@ function SurveyFormBody({
   onDragStateChange,
   onPublish,
   onSaveError,
+  responsePath,
+  surveyId,
   showPublishButton,
   surveyName,
 }: {
@@ -220,6 +242,8 @@ function SurveyFormBody({
   onDragStateChange: (value: number | null) => void
   onPublish: () => void
   onSaveError: string
+  responsePath?: string
+  surveyId?: string
   showPublishButton: boolean
   surveyName?: string
 }) {
@@ -267,11 +291,24 @@ function SurveyFormBody({
             Back to surveys
           </Button>
 
-          {showPublishButton ? (
-            <Button isLoading={isSaving} onClick={onPublish} type="button">
-              Publish
-            </Button>
-          ) : null}
+          <div
+            className={css({
+              display: 'flex',
+              gap: 2,
+              flexWrap: 'wrap',
+            })}
+          >
+            {isPublished && responsePath ? (
+              <Button to={responsePath} type="button" variant="outline">
+                Preview
+              </Button>
+            ) : null}
+            {showPublishButton ? (
+              <Button isLoading={isSaving} onClick={onPublish} type="button">
+                Publish
+              </Button>
+            ) : null}
+          </div>
         </div>
       </CardContent>
 
@@ -292,6 +329,7 @@ function SurveyFormBody({
               Questions are now read-only. You can still rename {surveyName ?? 'this survey'}.
             </AlertDescription>
           </Alert>
+          {surveyId ? <PublishedSurveyLinks surveyId={surveyId} /> : null}
         </CardContent>
       ) : null}
 
@@ -366,6 +404,135 @@ function SurveyFormBody({
         </FormActions>
       </CardContent>
     </>
+  )
+}
+
+function PublishedSurveyLinks({ surveyId }: { surveyId: string }) {
+  const [emailsText, setEmailsText] = useState('')
+  const [generatedLinks, setGeneratedLinks] = useState<
+    Array<{ email: string; path: string }>
+  >([])
+
+  const generateLinksMutation = useMutation({
+    mutationFn: async (emails: string[]) =>
+      Promise.all(
+        emails.map(async (email) => {
+          const link = await client.surveyResponses.link.call({
+            email,
+            surveyId,
+          })
+
+          return { email, path: link.path }
+        }),
+      ),
+    onSuccess: (links) => {
+      setGeneratedLinks(links)
+      toast.success('Preview links generated')
+    },
+    onError: (error: Error) => {
+      toast.error(error.message)
+    },
+  })
+
+  const emails = emailsText
+    .split(/\r?\n/)
+    .map((email) => email.trim())
+    .filter(Boolean)
+
+  return (
+    <div
+      className={css({
+        marginTop: 4,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 3,
+      })}
+    >
+      <Typography as="h3" neutralMargin variant="entityHeading">
+        Response Links
+      </Typography>
+
+      {generatedLinks.length === 0 ? (
+        <>
+          <FormField
+            className={{ maxWidth: '480px' }}
+            label="Emails"
+            name="published-survey-emails"
+            onChange={(value) => setEmailsText(String(value))}
+            placeholder="one email per line"
+            type="textarea"
+            value={emailsText}
+          />
+          <div>
+            <Button
+              disabled={emails.length === 0}
+              isLoading={generateLinksMutation.isPending}
+              onClick={() => generateLinksMutation.mutate(emails)}
+              type="button"
+            >
+              Generate Links
+            </Button>
+          </div>
+        </>
+      ) : (
+        <div
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+            maxWidth: '720px',
+          })}
+        >
+          {generatedLinks.map((link) => (
+            <div
+              className={css({
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 220px) minmax(0, 1fr) auto',
+                gap: 2,
+                alignItems: 'center',
+                borderWidth: '1px',
+                borderColor: 'border',
+                borderRadius: 'md',
+                padding: 2,
+              })}
+              key={link.email}
+            >
+              <Typography neutralMargin variant="body">
+                {link.email}
+              </Typography>
+              <a
+                className={css({
+                  color: 'primary',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                  textDecoration: 'underline',
+                })}
+                href={link.path}
+              >
+                {link.path}
+              </a>
+              <Button
+                onClick={async () => {
+                  const absoluteLink = new URL(
+                    link.path,
+                    window.location.origin,
+                  ).toString()
+
+                  await navigator.clipboard.writeText(absoluteLink)
+                  toast.success(`Copied link for ${link.email}`)
+                }}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                Copy
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
